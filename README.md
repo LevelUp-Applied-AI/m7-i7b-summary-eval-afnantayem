@@ -38,6 +38,19 @@ make smoke        # CI-only target — 3-row fixture
 make clean        # remove generated outputs
 ```
 
+## Summarization Evaluation
+
+This project evaluates the pretrained Hugging Face summarization model `sshleifer/distilbart-cnn-6-6`, a distilled BART encoder–decoder model fine-tuned for abstractive news summarization. The model is loaded dynamically from Hugging Face Hub at runtime and used to generate summaries for a corpus of technology and entertainment news articles.
+
+The evaluation corpus consists of 120 tech news articles from the Module 6 dataset (`data/tech_news_articles.csv`) along with their human-written reference summaries stored in `data/tech_news_summaries_reference.csv`. Summaries are evaluated using ROUGE-1, ROUGE-2, and ROUGE-L F1 metrics.
+
+To rerun the full summarization evaluation pipeline:
+
+```bash
+make summarize
+```
+
+
 ## Submission
 
 Open a Pull Request from your working branch into `main`. The autograder runs `make smoke` against the 3-row fixture and validates artifact schemas. PR description requirements are in the integration guide.
